@@ -1,0 +1,236 @@
+:root {
+    --primary-color: #4CAF50; /* A fresh green for accents */
+    --secondary-color: #2196F3; /* A blue for primary actions (Enterprise) */
+    --text-dark: #333;
+    --text-light: #555;
+    --background-light: #f9f9f9;
+    --card-bg: #fff;
+    --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Using a standard modern sans-serif font stack */
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: var(--background-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.pricing {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.pricing-header {
+    margin-bottom: 60px;
+}
+
+.section-title {
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+.section-subtitle {
+    font-size: 18px;
+    color: var(--text-light);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.pricing-table {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.pricing-card {
+    background: var(--card-bg);
+    padding: 35px 25px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-subtle);
+    position: relative;
+    border: 1px solid #eee; /* Subtle border for definition */
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    text-align: left;
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.plan-name {
+    font-size: 26px;
+    margin-bottom: 5px;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.plan-tagline {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    display: block; /* Ensure it takes its own line */
+}
+
+.price {
+    font-size: 48px;
+    font-weight: 800;
+    margin: 20px 0;
+    color: var(--text-dark);
+}
+
+.price span {
+    font-size: 16px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.custom-price {
+    font-size: 40px; /* Adjust for "Custom" text */
+    color: var(--secondary-color);
+}
+
+/* Feature List Styling */
+.plan-details {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    margin-bottom: 25px;
+}
+
+.features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.category-title {
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 15px 0 10px 0;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 5px;
+}
+
+.features li {
+    margin: 10px 0;
+    color: var(--text-light);
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.feature-icon {
+    font-weight: bold;
+    margin-right: 8px;
+    color: var(--primary-color);
+}
+
+.unavailable .feature-icon {
+    color: #ccc;
+}
+.unavailable {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+
+/* Button Styling */
+.btn {
+    background: var(--text-dark);
+    color: var(--card-bg);
+    border: none;
+    padding: 14px 25px;
+    border-radius: 50px; /* Pill shape for modern look */
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background: var(--text-light);
+    transform: translateY(-2px);
+}
+
+.primary-btn {
+    background: var(--secondary-color); /* Highlight for Enterprise */
+}
+
+.primary-btn:hover {
+    background: #007bb6;
+}
+
+
+/* Featured Plan Styling */
+.featured {
+    border: 3px solid var(--primary-color); /* Strong border for the featured plan */
+    transform: scale(1.05); /* Make it stand out more */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    z-index: 10; /* Ensure it overlaps slightly */
+}
+
+.featured .plan-name {
+    color: var(--text-dark); /* Make name stand out */
+}
+
+.featured .btn {
+    background: var(--primary-color);
+}
+
+.featured .btn:hover {
+    background: #388e3c; /* Darker shade of green on hover */
+}
+
+.featured::before {
+    content: "Most Popular";
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary-color);
+    color: var(--card-bg);
+    padding: 6px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 5px 10px rgba(76, 175, 80, 0.4);
+}
+
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .pricing-table {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .pricing {
+        padding: 40px 15px;
+    }
+    .pricing-table {
+        grid-template-columns: 1fr;
+    }
+    .pricing-card {
+        padding: 30px 20px;
+        margin-bottom: 20px;
+    }
+    .featured {
+        transform: scale(1.0); /* Reset scale on small screens */
+    }
+}
